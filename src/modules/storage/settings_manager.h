@@ -18,6 +18,7 @@
 #ifdef ESP32
 #include <Arduino.h>
 #include <ArduinoJson.h>
+#include "ui_preferences.h"
 #include <SD.h>
 #include "utils/log.h"
 #if defined(TARGET_M5STICK)
@@ -488,7 +489,7 @@ inline bool SettingsManager::load() {
     // Load display settings
     JsonObject display = doc["display"];
     if (display) {
-        settings_.display.brightness = display["brightness"] | 100;
+        settings_.display.brightness = storage::readBrightness(display["brightness"]);
         settings_.display.screenDimAfterSec = display["screenDimAfterSec"] | 0;
         settings_.display.screenOffAfterSec = display["screenOffAfterSec"] | 0;
         settings_.display.toastPosition = display["toastPosition"] | 0;
@@ -503,7 +504,7 @@ inline bool SettingsManager::load() {
         settings_.system.deviceName[32] = '\0';
         settings_.system.serialDebug = system["serialDebug"] | true;
         settings_.system.notifySounds = system["notifySounds"] | true;
-        settings_.system.alertsVolumePercent = system["alertsVolumePercent"] | 70;
+        settings_.system.alertsVolumePercent = storage::readAlertsVolume(system["alertsVolumePercent"]);
         settings_.system.notifyLeds = system["notifyLeds"] | true;
         settings_.system.showHeapBadge = system["showHeapBadge"] | false;
         settings_.system.showHeapLargestBlock = system["showHeapLargestBlock"] | false;
